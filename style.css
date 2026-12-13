@@ -1,0 +1,1357 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* =========================================
+   2. SCREEN TRANSITIONS
+========================================= */
+
+/* All screens start ready for animation */
+.screen {
+    opacity: 1;
+}
+
+/* New screen entrance */
+.screen.screen-enter {
+    animation: screenEnter 0.75s ease both;
+}
+
+/* Previous screen exit */
+.screen.screen-exit {
+    animation: screenExit 0.45s ease both;
+    pointer-events: none;
+}
+
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes screenExit {
+    from {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.97);
+        filter: blur(4px);
+    }
+}
+
+/* =========================================
+   3. MEME WELCOME SCREEN
+========================================= */
+
+.meme-screen {
+    background: #fff1df;
+    overflow: hidden;
+    padding: 40px 20px;
+}
+
+.meme-card {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 520px;
+    padding: 45px 30px;
+    background: #fffdf8;
+    border: 3px dashed #a94442;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(90, 40, 30, 0.15);
+}
+
+/* Playful entrance for the welcome card */
+.meme-screen.screen-enter .meme-card {
+    animation: cardPop 0.8s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes cardPop {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.88) rotate(-2deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
+}
+
+.meme-label {
+    color: #a94442;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.meme-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.2;
+    color: #783c45;
+    margin-bottom: 15px;
+}
+
+.meme-description {
+    color: #705d52;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.main-cat {
+    font-size: 75px;
+    margin: 20px 0 5px;
+}
+
+.meme-caption {
+    color: #9a7769;
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.gift-button {
+    background: #8e3947;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 16px 30px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gift-button:hover {
+    background: #672936;
+    transform: scale(1.06);
+    box-shadow: 0 7px 18px rgba(103, 41, 54, 0.2);
+}
+
+.gift-button:active {
+    transform: scale(0.96);
+}
+
+.meme-warning {
+    margin-top: 20px;
+    color: #aa8a78;
+    font-size: 11px;
+}
+
+.meme-footer {
+    position: absolute;
+    bottom: 15px;
+    color: #9b796b;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================
+   4. MEME STICKERS
+========================================= */
+
+.meme-sticker {
+    position: absolute;
+    z-index: 2;
+    font-size: 45px;
+}
+
+.sticker-1 {
+    top: 5%;
+    left: 25%;
+    transform: rotate(-15deg);
+}
+
+.sticker-2 {
+    top: 8%;
+    right: 25%;
+    transform: rotate(15deg);
+}
+
+.sticker-3 {
+    bottom: 8%;
+    left: 25%;
+    transform: rotate(-10deg);
+}
+
+.sticker-4 {
+    bottom: 7%;
+    right: 25%;
+    transform: rotate(10deg);
+}
+
+/* =========================================
+   5. MEME IMAGES
+   YOUR CUSTOM POSITIONS PRESERVED
+========================================= */
+
+.meme-image {
+    position: absolute;
+    z-index: 1;
+    height: auto;
+    border: 5px solid white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    pointer-events: none;
+}
+
+/* MEME 1 */
+.meme-1 {
+    width: 240px;
+    top: 8%;
+    left: 7%;
+    transform: rotate(-12deg);
+}
+
+/* MEME 2 */
+.meme-2 {
+    width: 200px;
+    bottom: 8%;
+    right: 20%;
+    transform: rotate(10deg);
+}
+
+/* MEME 3 */
+.meme-3 {
+    width: 230px;
+    top: 4%;
+    right: 15%;
+    transform: rotate(8deg);
+}
+
+/* MEME 4 */
+.meme-4 {
+    width: 200px;
+    bottom: 8%;
+    left: 2%;
+    transform: rotate(-15deg);
+}
+
+/* MEME 5 */
+.meme-5 {
+    width: 250px;
+    top: 45%;
+    right: 3%;
+    transform: rotate(12deg);
+}
+
+/* MEME 6 */
+.meme-6 {
+    width: 260px;
+    top: 38%;
+    left: 17%;
+    transform: rotate(-8deg);
+}
+
+/* MEME 7 */
+.meme-7 {
+    width: 180px;
+    top: 10%;
+    left: 35%;
+    transform: rotate(8deg);
+}
+
+/* =========================================
+   6. ENVELOPE SCREEN
+========================================= */
+
+.envelope-screen {
+    background:
+        radial-gradient(circle at top, #fff8ed, transparent 55%),
+        #eee1d3;
+
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.envelope-container {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Envelope content entrance */
+.envelope-screen.screen-enter .envelope-container {
+    animation: envelopeContentEnter 0.8s ease both;
+}
+
+@keyframes envelopeContentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.envelope-label {
+    color: #a17b5b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.envelope-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: #783c45;
+    margin-bottom: 12px;
+}
+
+.envelope-instruction {
+    color: #8d786b;
+    font-size: 14px;
+    margin-bottom: 40px;
+}
+
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 175px;
+    background: #b65e62;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 15px 30px rgba(80, 40, 35, 0.2);
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    overflow: hidden;
+
+    /* Required for the opening flap */
+    perspective: 800px;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 100px solid #d17a78;
+    z-index: 2;
+
+    /* Flap animation */
+    transform-origin: top center;
+    transition: transform 0.7s ease;
+}
+
+/* Bottom envelope section */
+.envelope::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 100px solid #a74c55;
+    z-index: 3;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(80, 40, 35, 0.25);
+}
+
+/* Open envelope flap */
+.envelope.opening::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.opening {
+    transform: translateY(-5px) scale(1.04);
+    pointer-events: none;
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 4;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    color: white;
+    transition: opacity 0.3s ease;
+}
+
+.envelope.opening .envelope-heart {
+    opacity: 0;
+}
+
+.envelope-text {
+    position: absolute;
+    z-index: 4;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.envelope-hint {
+    margin-top: 35px;
+    color: #9a897a;
+    font-size: 12px;
+}
+
+/* =========================================
+   7. LETTER SCREEN
+========================================= */
+
+.letter-screen {
+    background:
+        radial-gradient(circle at top left, #fff8ed, transparent 45%),
+        #eee1d3;
+
+    padding: 65px 20px;
+    align-items: flex-start;
+}
+
+.letter-paper {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    min-height: 650px;
+    padding: 65px 75px;
+    background: #fffdf8;
+    border: 1px solid #eadcc9;
+    border-radius: 4px;
+
+    box-shadow:
+        0 15px 40px rgba(75, 48, 38, 0.12),
+        0 3px 8px rgba(75, 48, 38, 0.06);
+
+    z-index: 2;
+}
+
+/* Elegant letter entrance */
+.letter-screen.screen-enter .letter-paper {
+    animation: letterReveal 1s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter-paper::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 2px;
+    background: #c5a46d;
+}
+
+.letter-paper::after {
+    content: "♡";
+    position: absolute;
+    top: 10px;
+    right: 22px;
+    font-size: 30px;
+    color: #b86c6c;
+}
+
+.letter-date {
+    text-align: right;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #9a897a;
+    margin-bottom: 35px;
+}
+
+.letter-paper h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: normal;
+    color: #783c45;
+    margin-bottom: 30px;
+}
+
+.letter-content {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 2;
+    color: #51413b;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.letter-signature {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.9;
+    color: #783c45;
+    margin-top: 50px;
+}
+
+.letter-decoration {
+    text-align: center;
+    color: #c5a46d;
+    font-size: 20px;
+    margin-top: 45px;
+}
+
+/* =========================================
+   8. BACK BUTTONS
+========================================= */
+
+.back-button {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    padding: 10px 18px;
+    background: #fffdf8;
+    color: #783c45;
+    border: 1px solid #d8c2a8;
+    border-radius: 25px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.back-button:hover {
+    background: #783c45;
+    color: #fffdf8;
+    transform: translateY(-2px);
+}
+
+.back-button:active {
+    transform: scale(0.96);
+}
+
+/* =========================================
+   9. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .meme-screen {
+        padding: 30px 15px;
+    }
+
+    .meme-card {
+        padding: 35px 20px;
+        max-width: 390px;
+    }
+
+    .meme-card h1 {
+        font-size: 29px;
+    }
+
+    .meme-description {
+        font-size: 12px;
+    }
+
+    .main-cat {
+        font-size: 60px;
+    }
+
+    .meme-sticker {
+        font-size: 28px;
+    }
+
+    /* Mobile meme positions */
+
+    .meme-1 {
+        width: 90px;
+        top: 5%;
+        left: 2%;
+    }
+
+    .meme-2 {
+        width: 105px;
+        bottom: 5%;
+        right: 2%;
+    }
+
+    .meme-3 {
+        width: 100px;
+        top: 8%;
+        right: 2%;
+    }
+
+    .meme-4 {
+        width: 85px;
+        bottom: 12%;
+        left: 2%;
+    }
+
+    .meme-5 {
+        width: 110px;
+        top: 70%;
+        right: 2%;
+    }
+
+    .meme-6 {
+        width: 95px;
+        top: 72%;
+        left: 2%;
+    }
+
+    .meme-7 {
+        width: 100px;
+        top: 15%;
+        left: 3%;
+    }
+
+    .envelope-container h2 {
+        font-size: 30px;
+    }
+
+    .envelope {
+        transform: scale(0.9);
+    }
+
+    .envelope:hover {
+        transform: scale(0.9) translateY(-5px);
+    }
+
+    .envelope.opening {
+        transform: scale(0.94) translateY(-5px);
+    }
+
+    .letter-screen {
+        padding: 65px 15px 30px;
+    }
+
+    .letter-paper {
+        padding: 55px 25px;
+        min-height: auto;
+    }
+
+    .letter-date {
+        font-size: 11px;
+        margin-bottom: 40px;
+    }
+
+    .letter-paper h2 {
+        font-size: 28px;
+    }
+
+    .letter-content {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .letter-signature {
+        font-size: 15px;
+        margin-top: 35px;
+    }
+
+    .back-button {
+        top: 12px;
+        left: 12px;
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   10. ACCESSIBILITY
+========================================= */
+
+/* Respect devices that request reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* TEST ANIMATION */
+.meme-card {
+    animation: testAnimation 1.5s ease;
+}
+
+@keyframes testAnimation {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* =========================================
+   REALISTIC LETTER EXTRACTION
+========================================= */
+
+.envelope {
+    overflow: visible;
+    isolation: auto;
+    perspective: 1000px;
+}
+
+/* Paper inside envelope */
+.envelope-paper {
+    position: absolute;
+
+    width: 210px;
+    height: 145px;
+
+    left: 50%;
+    bottom: 12px;
+
+    background: #fffdf8;
+    border: 1px solid #eadcc9;
+
+    transform: translateX(-50%) translateY(0);
+
+    z-index: 1;
+    opacity: 0;
+
+    transition:
+        transform 1.1s cubic-bezier(.25, .7, .25, 1),
+        opacity 0.3s ease;
+}
+
+/* Paper comes out slowly */
+.envelope.opening .envelope-paper {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-175px);
+}
+
+/* Flap opens */
+.envelope::before {
+    transform-origin: top center;
+    transition: transform 0.7s ease;
+    z-index: 3;
+}
+
+.envelope.opening::before {
+    transform: rotateX(180deg);
+}
+
+/* Keep envelope front in front of paper */
+.envelope::after {
+    z-index: 2;
+}
+
+/* Hide envelope decorations */
+.envelope.opening .envelope-heart,
+.envelope.opening .envelope-text {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* No blur on the letter transition */
+.letter-screen.screen-enter {
+    animation: none !important;
+    filter: none !important;
+}
+
+.letter-screen.screen-enter .letter-paper {
+    animation: none !important;
+    filter: none !important;
+}
+
+/* =========================================
+   PAPER ZOOM TRANSITION
+========================================= */
+
+.envelope-paper {
+    transform-origin: center center;
+    transition:
+        transform 1.1s cubic-bezier(.25, .7, .25, 1),
+        opacity 0.3s ease;
+}
+
+/* Paper rises from the envelope */
+.envelope.opening .envelope-paper {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-175px);
+}
+
+
+/* =========================================
+   SMOOTH CINEMATIC PAPER ZOOM
+========================================= */
+
+
+.envelope.paper-zoom .envelope-paper {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+
+    width: min(100vw, 720px);
+    height: 100vh;
+
+    transform: translate(-50%, -50%) scale(1);
+
+    opacity: 1;
+    z-index: 1000;
+
+    transition:
+        transform 2s cubic-bezier(0.22, 0.61, 0.36, 1),
+        width 2s ease,
+        height 2s ease,
+        box-shadow 2s ease;
+}
+
+/* Background fades and blurs separately */
+.envelope-screen.zoom-background {
+    transition:
+        filter 1.8s ease,
+        background-color 1.8s ease;
+    
+    filter: blur(5px);
+}
+
+/* Letter appears cleanly */
+.letter-screen {
+    filter: none;
+}
+
+/* =========================================
+   NO BLUR / NO FADE FOR LETTER TRANSITION
+========================================= */
+
+.envelope-screen.screen-exit {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+/* Actual letter appears through zoom */
+.letter-screen.screen-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.letter-screen.screen-enter .letter-paper {
+    animation: none !important;
+    filter: none !important;
+}
+
+/* Paper zoom */
+.envelope.paper-zoom .envelope-paper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+
+    width: min(100vw, 720px);
+    height: 100vh;
+
+    transform: translate(-50%, -50%) scale(1.5);
+
+    opacity: 1;
+    z-index: 1000;
+
+    transition:
+        transform 1s cubic-bezier(.2, .7, .2, 1),
+        width 1s ease,
+        height 1s ease;
+}
+
+/* Match letter dimensions with zooming paper */
+
+.letter-screen {
+    justify-content: center;
+    align-items: flex-start;
+    padding: 65px 20px;
+}
+
+.letter-paper {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   SEAMLESS PAPER TO LETTER HANDOFF
+========================================= */
+
+.letter-screen {
+    justify-content: center;
+    align-items: flex-start;
+    padding: 65px 20px;
+}
+
+.letter-screen.paper-reveal .letter-paper {
+    animation: paperHandoff 0.65s ease both;
+}
+
+@keyframes paperHandoff {
+    from {
+        opacity: 0;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================================
+   OFFICIAL ANNOUNCEMENT - CHRISTMAS EDITION
+========================================= */
+
+.announcement-screen {
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 15% 20%, #fffaf0 0%, transparent 30%),
+        radial-gradient(circle at 85% 80%, #e9c9b5 0%, transparent 35%),
+        #f5e4d3;
+}
+
+.announcement-card {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+    max-width: 650px;
+    padding: 45px 40px;
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: #fffaf2;
+    border: 2px solid #b88b62;
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 0 7px #fffaf2,
+        0 0 0 9px #d8b58d,
+        0 20px 50px rgba(91, 43, 43, 0.13);
+
+    animation: announcementEnter 0.7s ease both;
+}
+
+/* Decorative corner ornaments */
+
+.announcement-card::before {
+    content: "✦";
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    color: #c49a57;
+    font-size: 25px;
+}
+
+.announcement-card::after {
+    content: "✦";
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    color: #c49a57;
+    font-size: 25px;
+}
+
+.announcement-label {
+    color: #a47b4d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.announcement-card h1 {
+    color: #762b3b;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.2;
+    margin: 15px 0 20px;
+}
+
+.announcement-cat {
+    width: 105px;
+    height: 105px;
+    margin: 20px auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 65px;
+
+    background: #f5e9d9;
+    border: 1px solid #e5cba9;
+    border-radius: 50%;
+}
+
+.announcement-card h2 {
+    color: #684b40;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 500;
+
+    max-width: 490px;
+    margin: 18px auto;
+}
+
+.announcement-card p {
+    color: #80675b;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 450px;
+    margin: 15px auto;
+}
+
+.announcement-card .selected-text {
+    color: #762b3b;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 25px auto;
+}
+
+.announcement-button {
+    margin-top: 22px;
+    padding: 16px 27px;
+
+    border: 1px solid #a8794f;
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, #762b3b, #963c4e);
+    color: #fffaf2;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.announcement-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 15px rgba(118, 43, 59, 0.2);
+}
+
+.announcement-footer {
+    margin-top: 25px !important;
+    color: #a18b7d !important;
+    font-size: 10px !important;
+}
+
+@keyframes announcementEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes catWiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@media (max-width: 600px) {
+    .announcement-card {
+        padding: 40px 23px;
+    }
+
+    .announcement-card h2 {
+        font-size: 14px;
+    }
+
+    .announcement-card .selected-text {
+        font-size: 25px;
+    }
+
+    .announcement-button {
+        font-size: 11px;
+        padding: 15px 19px;
+    }
+}
+
+/* =========================================
+   CHRISTMAS LOADING SCREEN
+========================================= */
+
+.loading-screen {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 100vh;
+    padding: 25px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 20% 15%, #fffaf0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #e4c3ad, transparent 40%),
+        linear-gradient(135deg, #f5e6d6, #ead3c0);
+}
+
+/* Background decorations */
+
+.loading-screen::before {
+    content: "✦     ❄     ✧          ❄     ✦";
+    position: absolute;
+    top: 9%;
+    left: 0;
+    width: 100%;
+
+    color: rgba(166, 123, 77, 0.35);
+    font-size: 25px;
+    letter-spacing: 20px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.loading-screen::after {
+    content: "❄          ✧     ✦          ❄";
+    position: absolute;
+    bottom: 9%;
+    left: 0;
+    width: 100%;
+
+    color: rgba(166, 123, 77, 0.35);
+    font-size: 23px;
+    letter-spacing: 17px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.loading-card {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 490px;
+    padding: 45px 38px;
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: rgba(255, 250, 242, 0.96);
+    border: 2px solid #c4a174;
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 0 7px rgba(255, 250, 242, 0.8),
+        0 0 0 9px #dfc39f,
+        0 20px 55px rgba(91, 43, 43, 0.13);
+
+    animation: loadingAppear 0.8s ease both;
+}
+
+.loading-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 43px;
+
+    background: #f5e9d9;
+    border: 1px solid #e4cba9;
+    border-radius: 50%;
+
+    animation: loadingFloat 2.5s ease-in-out infinite;
+}
+
+.loading-label {
+    color: #a47b4d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.loading-card h1 {
+    color: #762b3b;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    line-height: 1.4;
+    margin: 17px 0;
+}
+
+.loading-description {
+    min-height: 48px;
+    max-width: 350px;
+    margin: 0 auto;
+
+    color: #80675b;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-track {
+    width: 100%;
+    height: 13px;
+    margin-top: 28px;
+
+    background: #eadbd0;
+    border: 1px solid #dfc8b5;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #762b3b,
+        #b77b65,
+        #d6ad70
+    );
+
+    border-radius: 30px;
+    transition: width 0.12s linear;
+}
+
+.loading-percent {
+    color: #762b3b;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    margin-top: 13px;
+}
+
+.loading-footer {
+    margin: 25px auto 0;
+    max-width: 330px;
+
+    color: #a18b7d;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+@keyframes loadingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes loadingFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@media (max-width: 600px) {
+    .loading-card {
+        padding: 38px 24px;
+    }
+
+    .loading-card h1 {
+        font-size: 23px;
+    }
+
+    .loading-description {
+        font-size: 12px;
+    }
+}
+.announcement-cat img {
+    width: 600%;
+    height: 100%;
+    object-fit: cover;
+}
+.letter-paper p {
+    line-height: 1.8;
+    margin-bottom: 22px;
+}

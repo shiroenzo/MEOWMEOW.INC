@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The MEOWMEOW.Inc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         SCREEN 1: MEME WELCOME PAGE
+    ====================================== -->
+
+    <section id="welcomeScreen" class="screen meme-screen">
+
+        <!-- YOUR MEME IMAGES -->
+        <!-- Change filenames if necessary -->
+
+        <img src="images/1143421792913483275.gif" class="meme-image meme-1" alt="Cat meme">
+        <img src="images/Cat Ai GIF – Cat Ai Kung fu – Ищите GIF-файлы и обменивайтесь ими.gif" class="meme-image meme-2" alt="Reaction meme">
+        <img src="images/Cat Cat Meme GIF - Cat Cat meme Cat dance - Discover & Share GIFs.gif" class="meme-image meme-3" alt="Funny meme">
+        <img src="images/Cat In Shock Surprises Sticker – Cat in shock….gif" class="meme-image meme-4" alt="Funny picture">
+        <img src="images/Dog Handshake Ai GIF - Dog handshake ai - Découvrir et partager des GIF.gif" class="meme-image meme-5" alt="Cat reaction">
+        <img src="images/Orange Cat Laughing GIF – Orange cat laughing – discover and share GIFs.gif" class="meme-image meme-6" alt="Christmas meme">
+        <img src="images/Instagram.gif" class="meme-image meme-7" alt="New meme">
+
+        <!-- DECORATIONS -->
+
+        <div class="meme-sticker sticker-1"></div>
+        <div class="meme-sticker sticker-2"></div>
+        <div class="meme-sticker sticker-3"></div>
+        <div class="meme-sticker sticker-4"></div>
+
+        <!-- MAIN CARD -->
+
+        <div class="meme-card">
+
+            <p class="meme-label">
+                🎄 A VERY IMPORTANT ANNOUNCEMENT 🎄
+            </p>
+
+            <h1>HOY IKAW!! YES, IKAW.</h1>
+
+            <p class="meme-description">
+                Apparently, may Christmas gift ka.
+                Hindi ito scam. Probably.
+            </p>
+
+            <div class="main-cat">🐱</div>
+
+            <p class="meme-caption">
+                PIPINDOTIN NYA YAN. HALA SYA. GEW
+            </p>
+
+            <button id="giftButton" class="gift-button">
+                WAG PINDOTIN. EME. 🎁
+            </button>
+
+            <p class="meme-warning">
+                Warning: May konting kilig. Proceed with caution.
+            </p>
+
+        </div>
+
+        <p class="meme-footer">
+            Made with questionable amounts of effort. ♡
+        </p>
+
+    </section>
+
+
+<!-- =====================================
+     SCREEN 2: OFFICIAL ANNOUNCEMENT
+====================================== -->
+
+<section id="announcementScreen" class="screen announcement-screen hidden">
+
+    <div class="announcement-card">
+
+        <p class="announcement-label">
+            ━━━ OFFICIAL NOTICE ━━━
+        </p>
+
+        <h1>WE NEED TO TALK.</h1>
+
+        <div class="announcement-cat">
+            <img src="images/828451293970887863.jpg" alt="Funny meme">
+        </div>
+
+        <h2>
+            After several meetings, 27 unnecessary discussions,
+            and absolutely zero contribution from the management...
+        </h2>
+
+        <p>
+            We have reached a very important decision.
+        </p>
+
+        <h2 class="selected-text">
+            YOU HAVE BEEN SELECTED.
+        </h2>
+
+        <p>
+            For what? Good question. Even we don't know.
+            But please cooperate.
+        </p>
+
+        <button id="announcementContinue" class="announcement-button">
+            ACKNOWLEDGE AND PROCEED →
+        </button>
+
+        <p class="announcement-footer">
+            By continuing, you agree to absolutely nothing.
+            Terms and conditions do not exist.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     SCREEN 3: FAKE LOADING SCREEN
+====================================== -->
+
+<section id="loadingScreen" class="screen loading-screen hidden">
+
+    <div class="loading-card">
+
+        <div class="loading-icon">📂</div>
+
+        <p class="loading-label">PLEASE WAIT</p>
+
+        <h1>PROCESSING YOUR REQUEST...</h1>
+
+        <p class="loading-description" id="loadingMessage">
+            Checking if you are qualified to receive this gift...
+        </p>
+
+        <div class="loading-track">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+
+        <p class="loading-percent" id="loadingPercent">0%</p>
+
+        <p class="loading-footer">
+            Please do not turn off your device.
+            The management is already stressed.
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- =====================================
+         SCREEN 4: ENVELOPE PAGE
+    ====================================== -->
+
+    <section id="envelopeScreen" class="screen envelope-screen hidden">
+
+        <button id="backToWelcome" class="back-button">
+            ← Back
+        </button>
+
+        <div class="envelope-container">
+
+            <p class="envelope-label">
+                HEHE, LEGIT NA TALAGA TO!
+            </p>
+
+            <h2>A Christmas Letter</h2>
+
+            <p class="envelope-instruction">
+                Open mo na ito na 'yon.
+            </p>
+
+            <button id="envelope" class="envelope" aria-label="Open the letter">
+
+            <!-- THE PAPER INSIDE THE ENVELOPE -->
+            <span class="envelope-paper"></span>
+
+            <!-- ENVELOPE DETAILS -->
+            <span class="envelope-heart">♡</span>
+            <span class="envelope-text">OPEN ME</span>
+
+        </button>
+
+            <p class="envelope-hint">
+                i-Click mo na please master 123.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         SCREEN 5: CHRISTMAS LETTER
+    ====================================== -->
+
+    <section id="letterScreen" class="screen letter-screen hidden">
+
+        <button id="backToEnvelope" class="back-button">
+            ← Back
+        </button>
+
+        <div class="letter-paper">
+
+            <p class="letter-date">
+                December 25, 2026
+            </p>
+
+                <p>
+                    MUKHANG KANG TARUB IMNIDA.
+                    JOKE LANG.
+                </p>
+
+            <div class="letter-decoration">✦</div>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
